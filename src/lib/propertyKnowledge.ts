@@ -1,9 +1,9 @@
 import type { PropertyKnowledge } from "./types";
 
 export const demoProperty: PropertyKnowledge = {
-  id: "brisa-mediterranea-mojacar",
-  name: "Apartamento Brisa Mediterránea",
-  location: "Mojácar, Almería",
+  id: "mar-azul-castelldefels",
+  name: "Apartamento Mar Azul",
+  location: "Castelldefels, Barcelona",
   language: ["es", "en"],
   basics: {
     type: "Apartamento de playa",
@@ -13,18 +13,18 @@ export const demoProperty: PropertyKnowledge = {
     guestProfile: ["familias", "parejas"],
   },
   wifi: {
-    network: "BrisaMediterranea_Guest",
-    password: "Brisa2026!",
+    network: "MarAzul_Guest",
+    password: "playa2026",
     troubleshooting: [
       "Comprueba que estás conectado a la red de invitados.",
-      "Acércate al salón si la señal es baja.",
+      "Encontrarás la contraseña en la tarjeta blanca junto al router del salón.",
       "Si no aparece la red, espera un minuto y vuelve a buscar.",
     ],
   },
   parking: {
-    type: "Aparcamiento gratuito en calles cercanas, sin plaza privada asignada",
+    type: "Aparcamiento gratuito en la calle, sin plaza privada asignada",
     instructions:
-      "El apartamento no tiene plaza privada. Normalmente hay aparcamiento gratuito cerca de la urbanización y junto a Mojácar Playa, pero en temporada alta puede requerir unos minutos de búsqueda. Evita vados, accesos a garajes y zonas reservadas.",
+      "Puedes aparcar gratuitamente en la calle del apartamento. Si no encuentras sitio, el parking público más cercano está a 4 minutos andando, en la Avenida del Mar.",
   },
   checkin: {
     time: "15:00",
@@ -49,11 +49,7 @@ export const demoProperty: PropertyKnowledge = {
     instructions:
       "La caja de llaves está junto a la puerta del apartamento. Abre la tapa, introduce el código y baja la pestaña frontal.",
   },
-  rules: [
-    "No fiestas.",
-    "No fumar.",
-    "Silencio de 22:00 a 09:00.",
-  ],
+  rules: ["No fiestas.", "No fumar.", "Silencio de 22:00 a 09:00."],
   facilities: {
     piscina: {
       schedule: "10:00 a 21:00",
@@ -66,25 +62,25 @@ export const demoProperty: PropertyKnowledge = {
     },
     aguaCaliente: {
       system: "Termo eléctrico",
-      location: "armario de la cocina",
+      location: "armario del lavadero",
       recoveryTime: "20 y 30 minutos",
     },
     basura: {
       location:
-        "Contenedores al salir de la urbanización, junto a la puerta principal.",
+        "Contenedores al salir del edificio, junto a la puerta principal.",
     },
   },
   localRecommendations: {
     farmacia: {
-      name: "Farmacia Playa Mojácar",
-      distance: "6 minutos andando",
+      name: "Farmacia Platja de Castelldefels",
+      distance: "5 minutos andando",
     },
     supermercado: {
       name: "Mercadona",
-      distance: "8 minutos en coche",
+      distance: "7 minutos en coche",
     },
     restaurante: {
-      name: "Restaurante Neptuno",
+      name: "Restaurante La Marina",
       location: "Frente al paseo marítimo",
     },
   },

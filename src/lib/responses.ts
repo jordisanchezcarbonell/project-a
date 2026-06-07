@@ -61,11 +61,11 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Ver zonas de aparcamiento",
-            "Mojácar Playa aparcamiento gratuito"
+            "Castelldefels Playa aparcamiento gratuito"
           ),
           mapResource(
-            "Abrir ubicación aproximada",
-            "Apartamento Brisa Mediterránea Mojácar Playa"
+            "Parking público Avenida del Mar",
+            "parking Avenida del Mar Castelldefels"
           ),
         ],
       };
@@ -125,7 +125,7 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Ver punto de contenedores",
-            "contenedores Mojácar Playa urbanización"
+            "contenedores Castelldefels Playa edificio"
           ),
         ],
       };
@@ -155,7 +155,7 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Abrir farmacia en Maps",
-            "Farmacia Mojácar Paseo del Mediterráneo 343"
+            "Farmacia Platja de Castelldefels"
           ),
           phoneResource("Llamar farmacia", "+34950475282"),
         ],
@@ -174,7 +174,7 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Abrir supermercado en Maps",
-            "Mercadona Mojácar Avenida de la Luz"
+            "Mercadona Castelldefels"
           ),
         ],
       };
@@ -190,7 +190,7 @@ export function buildAssistantResponse(
         actionSuggested: "Sin acción. Respuesta automática sobre restaurantes.",
         text: `Para comer cerca, recomendamos ${restaurant.name}, ${restaurant.location}. Suele encajar bien para una cena tranquila cerca del mar.`,
         resources: [
-          mapResource("Abrir restaurante en Maps", "Restaurante Neptuno Mojácar"),
+          mapResource("Abrir restaurante en Maps", "Restaurante La Marina Castelldefels"),
         ],
       };
     }
@@ -209,7 +209,7 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Abrir ubicación del alojamiento",
-            "Apartamento Brisa Mediterránea Mojácar Playa"
+            "Apartamento Mar Azul Castelldefels Playa"
           ),
           {
             label: "Foto caja de llaves",

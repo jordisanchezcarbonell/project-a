@@ -1,5 +1,5 @@
-import { StayGuideDemo } from "@/components/StayGuideDemo";
+import LandingPage from "@/components/marketing/LandingPage";
 
 export default function Home() {
-  return <StayGuideDemo />;
+  return <LandingPage />;
 }

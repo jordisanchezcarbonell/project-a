@@ -97,9 +97,27 @@ export type ChatMessage = {
 export type UnresolvedQuestion = {
   id: string;
   question: string;
+  provisionalAnswer: string;
   createdAt: string;
-  note: "Añadir respuesta a la base de conocimiento";
-  status: "pendiente";
+  status: "pendiente" | "resuelto";
+};
+
+export type IncidentStatus =
+  | "pendiente"
+  | "en_revision"
+  | "resuelto"
+  | "pendiente_kb";
+
+export type Incident = {
+  id: string;
+  type: string;
+  property: string;
+  guest: string;
+  priority: Priority;
+  status: IncidentStatus;
+  lastMessage: string;
+  actionSuggested: string;
+  createdAt: string;
 };
 
 export type OwnerAlert = {

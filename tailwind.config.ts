@@ -8,22 +8,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bone: "rgb(var(--color-bone) / <alpha-value>)",
-        paper: "rgb(var(--color-paper) / <alpha-value>)",
-        ink: "rgb(var(--color-ink) / <alpha-value>)",
-        muted: "rgb(var(--color-muted) / <alpha-value>)",
-        line: "rgb(var(--color-line) / <alpha-value>)",
-        terracotta: "rgb(var(--color-accent) / <alpha-value>)",
-        clay: "rgb(var(--color-clay) / <alpha-value>)",
-        sage: "rgb(var(--color-support) / <alpha-value>)",
+        background: "rgb(var(--background) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        "surface-2": "rgb(var(--surface-2) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        border: "rgb(var(--border) / <alpha-value>)",
+        primary: {
+          DEFAULT: "rgb(var(--primary) / <alpha-value>)",
+          foreground: "rgb(var(--primary-foreground) / <alpha-value>)",
+        },
+        aqua: {
+          DEFAULT: "rgb(var(--aqua) / <alpha-value>)",
+          foreground: "rgb(var(--aqua-foreground) / <alpha-value>)",
+        },
+        coral: {
+          DEFAULT: "rgb(var(--coral) / <alpha-value>)",
+          foreground: "rgb(var(--coral-foreground) / <alpha-value>)",
+        },
+        sand: "rgb(var(--sand) / <alpha-value>)",
       },
       fontFamily: {
-        body: ["Manrope", "Arial", "sans-serif"],
-        display: ["Fraunces", "Georgia", "serif"],
-        mono: ["JetBrains Mono", "Courier New", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 0.35rem)",
+        sm: "calc(var(--radius) - 0.6rem)",
       },
       boxShadow: {
-        none: "none",
+        soft: "0 1px 2px rgb(23 42 51 / 0.04), 0 8px 24px rgb(23 42 51 / 0.06)",
+        "soft-lg": "0 4px 12px rgb(23 42 51 / 0.06), 0 24px 48px rgb(23 42 51 / 0.10)",
       },
     },
   },
