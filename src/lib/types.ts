@@ -120,6 +120,21 @@ export type ResponseDecision = {
   resources?: MessageResource[];
 };
 
+export type ConfirmedAnswer = {
+  id: string;
+  question: string;
+  answer: string;
+  createdAt: string;
+};
+
+export type PropertyOverrides = {
+  name?: string;
+  wifi?: { network?: string; password?: string };
+  parking?: { instructions?: string };
+  checkin?: { time?: string; instructions?: string };
+  checkout?: { time?: string; instructions?: string };
+};
+
 export type DemoSnapshot = {
   messages: ChatMessage[];
   unresolvedQuestions: UnresolvedQuestion[];
@@ -127,4 +142,6 @@ export type DemoSnapshot = {
   lastIntent: Intent;
   lastPriority: Priority;
   suggestedAction: string;
+  confirmedAnswers: ConfirmedAnswer[];
+  propertyOverrides: PropertyOverrides;
 };

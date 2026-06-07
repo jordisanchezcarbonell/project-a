@@ -154,6 +154,8 @@ const mockProperties: ManagedPropertyDashboard[] = [
       lastPriority: "Urgente",
       suggestedAction:
         "Contactar con el huésped cuanto antes y resolver acceso.",
+      confirmedAnswers: [],
+      propertyOverrides: {},
     },
   },
   {
@@ -213,6 +215,8 @@ const mockProperties: ManagedPropertyDashboard[] = [
       lastPriority: "Media",
       suggestedAction:
         "Completar la plantilla del alojamiento con extras disponibles.",
+      confirmedAnswers: [],
+      propertyOverrides: {},
     },
   },
 ];

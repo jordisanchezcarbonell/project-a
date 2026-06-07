@@ -16,6 +16,9 @@ import { AppShell } from "@/components/AppShell";
 import { DemoNav } from "@/components/DemoNav";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { useDemoSnapshot } from "@/hooks/useDemoSnapshot";
+import { getMergedProperty } from "@/lib/demoState";
+import type { PropertyOverrides } from "@/lib/types";
 
 const steps = [
   { label: "Datos básicos", icon: Home, hint: "Nombre, dirección, idiomas y tono" },
@@ -27,6 +30,8 @@ const steps = [
 
 export default function ConfigPage() {
   const [step, setStep] = useState(0);
+  const { snapshot, updateOverrides } = useDemoSnapshot();
+  const merged = getMergedProperty(snapshot.propertyOverrides);
 
   return (
     <>
@@ -90,9 +95,26 @@ export default function ConfigPage() {
 
           <Card>
             <Card.Body>
-              {step === 0 ? <BasicStep /> : null}
-              {step === 1 ? <ArrivalStep /> : null}
-              {step === 2 ? <ApartmentStep /> : null}
+              {step === 0 ? (
+                <BasicStep
+                  name={merged.name}
+                  onChangeOverrides={updateOverrides}
+                />
+              ) : null}
+              {step === 1 ? (
+                <ArrivalStep
+                  checkinTime={merged.checkin.time}
+                  checkoutTime={merged.checkout.time}
+                  onChangeOverrides={updateOverrides}
+                />
+              ) : null}
+              {step === 2 ? (
+                <ApartmentStep
+                  wifiNetwork={merged.wifi.network}
+                  wifiPassword={merged.wifi.password}
+                  onChangeOverrides={updateOverrides}
+                />
+              ) : null}
               {step === 3 ? <LocalStep /> : null}
               {step === 4 ? <IncidentStep /> : null}
             </Card.Body>
@@ -107,7 +129,7 @@ export default function ConfigPage() {
                 Anterior
               </Button>
               <p className="hidden text-xs text-neutral-500 sm:block">
-                Los cambios se guardan como borrador
+                Los cambios se guardan automáticamente
               </p>
               <Button
                 size="sm"
@@ -127,14 +149,25 @@ export default function ConfigPage() {
   );
 }
 
-function BasicStep() {
+type StepHandler = (patch: PropertyOverrides) => void;
+
+function BasicStep({
+  name,
+  onChangeOverrides,
+}: {
+  name: string;
+  onChangeOverrides: StepHandler;
+}) {
   return (
     <div className="grid gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nombre del alojamiento">
           <input
             className={inputClass}
-            defaultValue="Apartamento Mar Azul"
+            value={name}
+            onChange={(event) =>
+              onChangeOverrides({ name: event.target.value })
+            }
             autoComplete="off"
           />
         </Field>
@@ -188,15 +221,37 @@ function BasicStep() {
   );
 }
 
-function ArrivalStep() {
+function ArrivalStep({
+  checkinTime,
+  checkoutTime,
+  onChangeOverrides,
+}: {
+  checkinTime: string;
+  checkoutTime: string;
+  onChangeOverrides: StepHandler;
+}) {
   return (
     <div className="grid gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Check-in">
-          <input className={inputClass} defaultValue="16:00" type="time" />
+          <input
+            className={inputClass}
+            value={checkinTime}
+            onChange={(event) =>
+              onChangeOverrides({ checkin: { time: event.target.value } })
+            }
+            type="time"
+          />
         </Field>
         <Field label="Check-out">
-          <input className={inputClass} defaultValue="11:00" type="time" />
+          <input
+            className={inputClass}
+            value={checkoutTime}
+            onChange={(event) =>
+              onChangeOverrides({ checkout: { time: event.target.value } })
+            }
+            type="time"
+          />
         </Field>
       </div>
       <Field label="Cómo recoger las llaves">
@@ -232,21 +287,35 @@ function ArrivalStep() {
   );
 }
 
-function ApartmentStep() {
+function ApartmentStep({
+  wifiNetwork,
+  wifiPassword,
+  onChangeOverrides,
+}: {
+  wifiNetwork: string;
+  wifiPassword: string;
+  onChangeOverrides: StepHandler;
+}) {
   return (
     <div className="grid gap-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Red WiFi">
           <input
             className={inputClass}
-            defaultValue="MarAzul_Guest"
+            value={wifiNetwork}
+            onChange={(event) =>
+              onChangeOverrides({ wifi: { network: event.target.value } })
+            }
             spellCheck={false}
           />
         </Field>
         <Field label="Contraseña WiFi">
           <input
             className={inputClass}
-            defaultValue="playa2026"
+            value={wifiPassword}
+            onChange={(event) =>
+              onChangeOverrides({ wifi: { password: event.target.value } })
+            }
             spellCheck={false}
           />
         </Field>

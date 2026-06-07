@@ -1,5 +1,7 @@
+import { findConfirmedAnswer } from "./demoState";
 import type {
   Classification,
+  ConfirmedAnswer,
   MessageResource,
   Priority,
   PropertyKnowledge,
@@ -30,9 +32,25 @@ const priorityByIntent: Record<Classification["intent"], Priority> = {
 
 export function buildAssistantResponse(
   classification: Classification,
-  property: PropertyKnowledge
+  property: PropertyKnowledge,
+  context: { confirmedAnswers?: ConfirmedAnswer[]; rawQuestion?: string } = {},
 ): ResponseDecision {
   const priority = priorityByIntent[classification.intent];
+
+  if (classification.intent === "desconocido" && context.rawQuestion) {
+    const match = findConfirmedAnswer(
+      context.rawQuestion,
+      context.confirmedAnswers ?? [],
+    );
+    if (match) {
+      return {
+        priority: "Baja",
+        actionSuggested:
+          "Respuesta confirmada por el propietario en una pregunta previa.",
+        text: match.answer,
+      };
+    }
+  }
 
   switch (classification.intent) {
     case "saludo":
