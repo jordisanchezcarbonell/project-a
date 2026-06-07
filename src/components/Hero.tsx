@@ -1,6 +1,5 @@
-import { Building2, Link2, QrCode } from "lucide-react";
+import { Building2, Link2, MessageCircle, QrCode } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { demoProperty } from "@/lib/propertyKnowledge";
 
@@ -17,32 +16,32 @@ export function Hero() {
         <div className="flex min-w-0 flex-col justify-between gap-10">
           <div>
             <p className="font-mono text-xs font-semibold uppercase text-terracotta">
-              SaaS MVP para alojamientos turísticos
+              Guía privada para apartamentos turísticos
             </p>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl font-semibold leading-[0.95] text-ink md:text-7xl">
+            <h1 className="mt-4 max-w-4xl font-semibold text-5xl font-semibold leading-[0.95] text-ink md:text-7xl">
               StayGuide IA
             </h1>
-            <p className="mt-5 max-w-3xl font-display text-3xl leading-tight text-ink md:text-5xl">
-              Tu huésped pregunta. El apartamento responde.
+            <p className="mt-5 max-w-3xl font-semibold text-3xl leading-tight text-ink md:text-5xl">
+              La guía privada de tu apartamento turístico.
             </p>
             <p className="mt-5 max-w-2xl text-base leading-8 text-muted md:text-lg">
-              Un asistente privado para alojamientos turísticos que reduce
-              mensajes repetitivos y avisa al propietario solo cuando hace
-              falta.
+              Tus huéspedes preguntan por WhatsApp o enlace privado y reciben
+              información clara del alojamiento: llegada, WiFi, parking, normas,
+              zona e incidencias.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 className="inline-flex min-h-11 items-center justify-center border border-terracotta bg-terracotta px-4 text-sm font-bold text-paper transition hover:bg-clay hover:text-ink"
+                href="/propietario#configuracion"
+              >
+                Crear mi guía
+              </a>
+              <a
+                className="inline-flex min-h-11 items-center justify-center border border-line bg-bone px-4 text-sm font-bold text-ink transition hover:bg-clay"
                 href="#chat"
               >
-                Probar chat huésped
+                Ver demo
               </a>
-              <Link
-                className="inline-flex min-h-11 items-center justify-center border border-line bg-bone px-4 text-sm font-bold text-ink transition hover:bg-clay"
-                href="/propietario"
-              >
-                Panel propietario
-              </Link>
             </div>
           </div>
 
@@ -55,12 +54,12 @@ export function Hero() {
             <HeroFact
               icon={<Link2 aria-hidden="true" size={18} />}
               label="Acceso"
-              value="QR o enlace privado"
+              value="WhatsApp o enlace privado"
             />
             <HeroFact
-              icon={<QrCode aria-hidden="true" size={18} />}
-              label="Base"
-              value="Preparada para Supabase"
+              icon={<MessageCircle aria-hidden="true" size={18} />}
+              label="Personalización"
+              value="Una ficha por alojamiento"
             />
           </div>
         </div>
@@ -72,7 +71,7 @@ export function Hero() {
                 Enlace huésped
               </p>
               <p className="mt-1 text-sm font-bold text-ink">
-                stayguide.ai/brisa-mediterranea
+                stayguide.ia/g/mar-azul
               </p>
             </div>
             <QrCode aria-hidden="true" className="text-terracotta" size={24} />
@@ -87,8 +86,8 @@ export function Hero() {
             ))}
           </div>
           <p className="mt-5 text-sm leading-6 text-muted">
-            El huésped escanea el QR, abre el chat y obtiene respuestas
-            específicas del apartamento.
+            El huésped escanea el QR o abre el enlace mágico y obtiene
+            respuestas específicas de este alojamiento.
           </p>
           <figure className="mt-5 overflow-hidden border border-line">
             <Image

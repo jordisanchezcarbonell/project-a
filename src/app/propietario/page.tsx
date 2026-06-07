@@ -1,5 +1,5 @@
-import { OwnerDashboard } from "@/components/OwnerDashboard";
+import { redirect } from "next/navigation";
 
 export default function PropietarioPage() {
-  return <OwnerDashboard />;
+  redirect("/dashboard");
 }

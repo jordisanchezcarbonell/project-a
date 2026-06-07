@@ -98,7 +98,7 @@ export type UnresolvedQuestion = {
   id: string;
   question: string;
   createdAt: string;
-  note: "Añadir respuesta a la base de conocimiento";
+  note: "Añadir respuesta a la ficha del alojamiento";
   status: "pendiente";
 };
 

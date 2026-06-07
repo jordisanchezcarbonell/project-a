@@ -2,12 +2,17 @@
 
 import {
   AlertTriangle,
+  Bell,
   Check,
   ClipboardCopy,
+  KeyRound,
+  MapPinned,
   MessageSquareText,
   Palette,
   RefreshCw,
   RotateCcw,
+  Settings2,
+  Wifi,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -50,6 +55,59 @@ const priorityClasses: Record<Priority, string> = {
   Urgente: "border-terracotta bg-terracotta text-paper",
 };
 
+const configurationGroups = [
+  {
+    icon: Settings2,
+    title: "Datos básicos",
+    fields: [
+      ["Nombre", "Apartamento Mar Azul"],
+      ["Dirección", "Avenida del Mar, 24 — Castelldefels"],
+      ["Tipo", "Apartamento de playa · 2 habitaciones"],
+      ["Tono", "Cercano, profesional y veraniego"],
+    ],
+  },
+  {
+    icon: KeyRound,
+    title: "Llegada",
+    fields: [
+      ["Check-in", "16:00"],
+      ["Check-out", "11:00"],
+      ["Llaves", "Caja junto al portal principal · código 4421"],
+      ["Emergencia", "+34 600 12 34 56"],
+    ],
+  },
+  {
+    icon: Wifi,
+    title: "Apartamento",
+    fields: [
+      ["WiFi", "MarAzul_Guest · playa2026"],
+      ["Agua caliente", "Termo en armario del lavadero"],
+      ["Basura", "Contenedores en Av. del Mar con Calle 12"],
+      ["Normas", "No fiestas · silencio de 22:00 a 09:00"],
+    ],
+  },
+  {
+    icon: MapPinned,
+    title: "Guía local",
+    fields: [
+      ["Restaurante", "La Brisa · cocina mediterránea"],
+      ["Farmacia", "Farmacia Mar · 3 minutos andando"],
+      ["Supermercado", "Carrefour Express · 2 minutos andando"],
+      ["Playas", "Playa de Castelldefels · 3 minutos andando"],
+    ],
+  },
+  {
+    icon: Bell,
+    title: "Incidencias",
+    fields: [
+      ["Detectar", "Agua caliente, acceso, WiFi, emergencias"],
+      ["Avisar", "Al instante si la prioridad es alta"],
+      ["Mensaje", "Incidencia registrada. El propietario será avisado."],
+      ["Canal", "WhatsApp + email del propietario"],
+    ],
+  },
+];
+
 const mockProperties: ManagedPropertyDashboard[] = [
   {
     id: "casa-arena-garrucha",
@@ -61,7 +119,7 @@ const mockProperties: ManagedPropertyDashboard[] = [
         {
           id: "arena-welcome",
           sender: "assistant",
-          text: "Hola, soy el asistente virtual de Casa Arena. Puedo ayudarte con llegada, WiFi, llaves y servicios cercanos.",
+          text: "Hola, soy la guía privada de Casa Arena. Puedo ayudarte con llegada, WiFi, llaves y servicios cercanos.",
           createdAt: "2026-06-07T14:05:00.000Z",
         },
         {
@@ -108,7 +166,7 @@ const mockProperties: ManagedPropertyDashboard[] = [
         {
           id: "atico-welcome",
           sender: "assistant",
-          text: "Hola, soy el asistente virtual de Ático Sol. Puedo ayudarte con la estancia y recomendaciones cercanas.",
+          text: "Hola, soy la guía privada de Ático Sol. Puedo ayudarte con la estancia y recomendaciones cercanas.",
           createdAt: "2026-06-07T13:22:00.000Z",
         },
         {
@@ -139,14 +197,14 @@ const mockProperties: ManagedPropertyDashboard[] = [
           id: "atico-unresolved-1",
           question: "¿Hay cuna para bebé?",
           createdAt: "2026-06-07T13:25:20.000Z",
-          note: "Añadir respuesta a la base de conocimiento",
+          note: "Añadir respuesta a la ficha del alojamiento",
           status: "pendiente",
         },
         {
           id: "atico-unresolved-2",
           question: "¿Tenéis cafetera de cápsulas?",
           createdAt: "2026-06-07T13:27:20.000Z",
-          note: "Añadir respuesta a la base de conocimiento",
+          note: "Añadir respuesta a la ficha del alojamiento",
           status: "pendiente",
         },
       ],
@@ -270,13 +328,13 @@ export function OwnerDashboard() {
             <p className="font-mono text-xs font-semibold uppercase text-terracotta">
               Panel propietario
             </p>
-            <h1 className="mt-3 font-display text-5xl font-semibold leading-none md:text-6xl">
-              Cartera de alojamientos
+            <h1 className="mt-3 font-semibold text-5xl font-semibold leading-none md:text-6xl">
+              Tus alojamientos conectados
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-              Vista interna para gestores con varios apartamentos. Primero
-              eliges alojamiento y después revisas conversaciones, alertas,
-              incidencias y preguntas que el asistente no debe inventar.
+              WhatsApp, enlace privado, ficha del alojamiento e incidencias en
+              una misma vista para propietarios y gestores de apartamentos
+              turísticos.
             </p>
           </div>
 
@@ -302,7 +360,7 @@ export function OwnerDashboard() {
       <section className="mx-auto grid w-full max-w-7xl gap-5 px-5 py-5 md:px-8">
         <div className="grid gap-4 md:grid-cols-4">
           <MetricCard label="Alojamientos" value={portfolio.length} />
-          <MetricCard label="Mensajes" value={aggregateMetrics.messages} />
+          <MetricCard label="Preguntas respondidas" value={48} />
           <MetricCard
             label="Alertas/incidencias"
             value={aggregateMetrics.alerts}
@@ -322,12 +380,13 @@ export function OwnerDashboard() {
                   Personalización cliente
                 </p>
               </div>
-              <h2 className="mt-2 font-display text-3xl font-semibold leading-tight">
-                Marca y tema visual
+              <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight">
+                Personalización por alojamiento
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-                Cada cliente puede tener su propia paleta, nombre comercial y
-                acento visual sin duplicar la web ni el asistente.
+                Cada cliente puede tener su propia paleta, nombre comercial,
+                tono de la guía y ficha del alojamiento sin duplicar la web ni
+                la guía.
               </p>
             </div>
             <div className="border border-line bg-bone px-4 py-3 text-sm">
@@ -356,7 +415,7 @@ export function OwnerDashboard() {
               <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
                 Mis alojamientos
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold leading-tight">
+              <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight">
                 Selecciona una propiedad
               </h2>
             </div>
@@ -380,13 +439,61 @@ export function OwnerDashboard() {
           </div>
         </section>
 
+        <section className="border border-line bg-paper p-5" id="configuracion">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
+                Configuración del alojamiento
+              </p>
+              <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight">
+                Base de conocimiento de Mar Azul
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                La demo lo muestra como un formulario visual por pasos: fácil
+                para propietarios poco técnicos, completo para gestores.
+              </p>
+            </div>
+            <div className="border border-line bg-bone px-4 py-3 text-sm">
+              <p className="font-mono text-[10px] font-semibold uppercase text-muted">
+                Completitud
+              </p>
+              <p className="mt-1 font-semibold text-3xl font-semibold text-ink">
+                78%
+              </p>
+            </div>
+          </div>
+          <div className="mt-5 grid gap-3 lg:grid-cols-5">
+            {configurationGroups.map((group, index) => (
+              <ConfigGroupCard
+                group={group}
+                index={index}
+                key={group.title}
+              />
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              className="border border-terracotta bg-terracotta px-4 py-3 text-sm font-bold text-paper transition hover:bg-clay hover:text-ink"
+              type="button"
+            >
+              Guardar ficha del alojamiento
+            </button>
+            <button
+              className="border border-line bg-bone px-4 py-3 text-sm font-bold text-ink transition hover:bg-clay"
+              type="button"
+            >
+              Probar guía
+            </button>
+          </div>
+        </section>
+
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start">
           <section className="border border-line bg-paper">
             <div className="border-b border-line p-5">
               <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
                 Conversación completa
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold leading-tight">
+              <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight">
                 {selectedProperty.name}
               </h2>
               <p className="mt-1 text-sm text-muted">{selectedProperty.location}</p>
@@ -448,7 +555,7 @@ export function OwnerDashboard() {
                   type="button"
                 >
                   <RotateCcw aria-hidden="true" size={17} />
-                  Reiniciar Brisa demo
+                  Reiniciar demo
                 </button>
               </div>
             </section>
@@ -519,6 +626,26 @@ export function OwnerDashboard() {
                     <p className="mt-3 font-mono text-[10px] font-semibold uppercase text-muted">
                       {question.status} · {formatDateTime(question.createdAt)}
                     </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <button
+                        className="border border-line bg-paper px-3 py-2 font-mono text-[10px] font-semibold uppercase text-ink transition hover:bg-clay"
+                        type="button"
+                      >
+                        Añadir respuesta
+                      </button>
+                      <button
+                        className="border border-line bg-paper px-3 py-2 font-mono text-[10px] font-semibold uppercase text-ink transition hover:bg-clay"
+                        type="button"
+                      >
+                        Responder manualmente
+                      </button>
+                      <button
+                        className="border border-terracotta bg-terracotta px-3 py-2 font-mono text-[10px] font-semibold uppercase text-paper transition hover:bg-clay hover:text-ink"
+                        type="button"
+                      >
+                        Marcar resuelto
+                      </button>
+                    </div>
                   </article>
                 ))
               )}
@@ -563,7 +690,7 @@ function PropertyCard({
           <p className="font-mono text-[10px] font-semibold uppercase text-muted">
             {property.source === "live" ? "Demo activa" : "Ejemplo mock"}
           </p>
-          <h3 className="mt-2 font-display text-2xl font-semibold leading-tight">
+          <h3 className="mt-2 font-semibold text-2xl font-semibold leading-tight">
             {property.name}
           </h3>
           <p className="mt-1 text-sm text-muted">{property.location}</p>
@@ -613,7 +740,7 @@ function ThemeCard({
           <p className="font-mono text-[10px] font-semibold uppercase text-muted">
             {theme.accentName}
           </p>
-          <h3 className="mt-2 font-display text-2xl font-semibold leading-tight">
+          <h3 className="mt-2 font-semibold text-2xl font-semibold leading-tight">
             {theme.clientName}
           </h3>
           <p className="mt-1 text-sm font-bold text-ink">{theme.productLabel}</p>
@@ -647,6 +774,40 @@ function ThemeCard({
   );
 }
 
+function ConfigGroupCard({
+  group,
+  index,
+}: {
+  group: (typeof configurationGroups)[number];
+  index: number;
+}) {
+  const Icon = group.icon;
+
+  return (
+    <article className="border border-line bg-bone p-4">
+      <div className="flex items-start justify-between gap-3">
+        <Icon aria-hidden="true" className="text-terracotta" size={19} />
+        <span className="font-mono text-[10px] font-semibold uppercase text-muted">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <h3 className="mt-3 text-base font-bold leading-6 text-ink">
+        {group.title}
+      </h3>
+      <dl className="mt-3 grid gap-2">
+        {group.fields.map(([label, value]) => (
+          <div className="border border-line bg-paper p-2" key={label}>
+            <dt className="font-mono text-[9px] font-semibold uppercase text-muted">
+              {label}
+            </dt>
+            <dd className="mt-1 text-xs font-bold leading-5 text-ink">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  );
+}
+
 function MiniMetric({ label, value }: { label: string; value: number }) {
   return (
     <span className="border border-line bg-paper p-2">
@@ -664,7 +825,7 @@ function MetricCard({ label, value }: { label: string; value: number }) {
       <p className="font-mono text-[11px] font-semibold uppercase text-muted">
         {label}
       </p>
-      <p className="mt-3 font-display text-4xl font-semibold text-ink">{value}</p>
+      <p className="mt-3 font-semibold text-4xl font-semibold text-ink">{value}</p>
     </div>
   );
 }

@@ -1,6 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Link2,
+  MessageSquareText,
+  Settings2,
+  Share2,
+  Smartphone,
+} from "lucide-react";
 import { ChatWindow } from "./ChatWindow";
 import { Hero } from "./Hero";
 import { OwnerPanel } from "./OwnerPanel";
@@ -18,6 +29,65 @@ import type {
   OwnerAlert,
   UnresolvedQuestion,
 } from "@/lib/types";
+
+const benefits = [
+  {
+    icon: Clock,
+    title: "Respuestas 24/7",
+    text: "WiFi, check-in, parking, normas y recomendaciones sin esperar a que el propietario conteste.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Menos mensajes repetitivos",
+    text: "La guía resuelve las dudas frecuentes y deja al gestor solo lo que requiere revisión humana.",
+  },
+  {
+    icon: BookOpen,
+    title: "Ficha personalizada",
+    text: "Cada alojamiento tiene su información: llaves, termo, basura, restaurantes, playas y tono de respuesta.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Incidencias detectadas",
+    text: "Agua caliente, acceso, emergencias o solicitudes humanas se registran como alertas para el propietario.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Mejora con respuestas confirmadas",
+    text: "Si falta información confirmada, la pregunta queda pendiente para añadirla a la ficha del alojamiento.",
+  },
+  {
+    icon: Smartphone,
+    title: "WhatsApp o enlace mágico",
+    text: "El huésped entra desde el canal que ya usa, sin descargar una app ni crear una cuenta.",
+  },
+];
+
+const steps = [
+  {
+    icon: Settings2,
+    title: "Configura tu alojamiento",
+    text: "Añade datos básicos, llegada, WiFi, normas, incidencias y guía local.",
+  },
+  {
+    icon: Share2,
+    title: "Comparte WhatsApp o enlace",
+    text: "Inclúyelo en el welcome pack, email de bienvenida, QR o mensaje previo al check-in.",
+  },
+  {
+    icon: Link2,
+    title: "Responde y te avisa",
+    text: "Resuelve lo normal y marca lo importante como incidencia o pregunta pendiente.",
+  },
+];
+
+const exampleQuestions = [
+  "¿Cuál es la contraseña del WiFi?",
+  "¿Dónde puedo aparcar?",
+  "No sale agua caliente, ¿qué hago?",
+  "¿Hay una farmacia cerca?",
+  "¿A qué hora es el check-out?",
+];
 
 export function StayGuideDemo() {
   const [snapshot, setSnapshot] = useState<DemoSnapshot>(initialSnapshot);
@@ -147,6 +217,7 @@ export function StayGuideDemo() {
   return (
     <main>
       <Hero />
+      <LandingSections />
       <section
         className="mx-auto grid w-full max-w-7xl gap-5 px-5 py-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start"
         id="chat"
@@ -171,6 +242,87 @@ export function StayGuideDemo() {
   );
 }
 
+function LandingSections() {
+  return (
+    <section className="border-b border-line bg-bone">
+      <div className="mx-auto grid w-full max-w-7xl gap-5 px-5 py-5 md:px-8">
+        <div className="border border-line bg-paper p-5">
+          <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
+            Beneficios principales
+          </p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {benefits.map((benefit) => {
+              const Icon = benefit.icon;
+              return (
+                <article className="border border-line bg-bone p-4" key={benefit.title}>
+                  <Icon aria-hidden="true" className="text-terracotta" size={20} />
+                  <h2 className="mt-3 text-base font-bold leading-6 text-ink">
+                    {benefit.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    {benefit.text}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_390px]">
+          <section className="border border-line bg-paper p-5">
+            <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
+              Cómo funciona
+            </p>
+            <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight text-ink">
+              Tu alojamiento, siempre disponible para tus huéspedes.
+            </h2>
+            <div className="mt-5 grid gap-3 md:grid-cols-3">
+              {steps.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <article className="border border-line bg-bone p-4" key={step.title}>
+                    <div className="flex items-center justify-between gap-3">
+                      <Icon aria-hidden="true" className="text-terracotta" size={20} />
+                      <span className="font-mono text-[11px] font-semibold uppercase text-muted">
+                        Paso {index + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-base font-bold leading-6 text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">{step.text}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <aside className="border border-line bg-paper p-5">
+            <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
+              Preguntas típicas
+            </p>
+            <div className="mt-4 grid gap-2">
+              {exampleQuestions.map((question) => (
+                <a
+                  className="border border-line bg-bone p-3 text-sm font-bold leading-5 text-ink transition hover:bg-clay"
+                  href="#chat"
+                  key={question}
+                >
+                  {question}
+                </a>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              Si falta una respuesta confirmada, no improvisa: lo registra para
+              que el propietario complete la ficha del alojamiento.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function createUnresolvedQuestion(
   question: string,
   createdAt: string
@@ -179,7 +331,7 @@ function createUnresolvedQuestion(
     id: createId("unresolved"),
     question,
     createdAt,
-    note: "Añadir respuesta a la base de conocimiento",
+    note: "Añadir respuesta a la ficha del alojamiento",
     status: "pendiente",
   };
 }

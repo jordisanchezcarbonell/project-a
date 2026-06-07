@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { ClientThemeProvider } from "@/components/ClientThemeProvider";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
-  title: "StayGuide IA | Demo Brisa Mediterránea",
+  title: "StayGuide IA | Guía privada para apartamentos turísticos",
   description:
-    "Demo funcional de un asistente privado para alojamientos turísticos.",
+    "Demo para compartir con huéspedes una guía privada por WhatsApp o enlace privado con información personalizada del alojamiento.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body>
-        <ClientThemeProvider>{children}</ClientThemeProvider>
-      </body>
+    <html lang="es" className={inter.variable}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

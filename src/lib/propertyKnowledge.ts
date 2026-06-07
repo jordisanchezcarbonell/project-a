@@ -1,9 +1,9 @@
 import type { PropertyKnowledge } from "./types";
 
 export const demoProperty: PropertyKnowledge = {
-  id: "brisa-mediterranea-mojacar",
-  name: "Apartamento Brisa Mediterránea",
-  location: "Mojácar, Almería",
+  id: "apartamento-mar-azul-castelldefels",
+  name: "Apartamento Mar Azul",
+  location: "Castelldefels",
   language: ["es", "en"],
   basics: {
     type: "Apartamento de playa",
@@ -13,23 +13,23 @@ export const demoProperty: PropertyKnowledge = {
     guestProfile: ["familias", "parejas"],
   },
   wifi: {
-    network: "BrisaMediterranea_Guest",
-    password: "Brisa2026!",
+    network: "MarAzul_Guest",
+    password: "playa2026",
     troubleshooting: [
       "Comprueba que estás conectado a la red de invitados.",
-      "Acércate al salón si la señal es baja.",
+      "Acércate al salón si la señal es baja; el router está junto a la televisión.",
       "Si no aparece la red, espera un minuto y vuelve a buscar.",
     ],
   },
   parking: {
     type: "Aparcamiento gratuito en calles cercanas, sin plaza privada asignada",
     instructions:
-      "El apartamento no tiene plaza privada. Normalmente hay aparcamiento gratuito cerca de la urbanización y junto a Mojácar Playa, pero en temporada alta puede requerir unos minutos de búsqueda. Evita vados, accesos a garajes y zonas reservadas.",
+      "Puedes aparcar gratuitamente en la calle del apartamento. Si no encuentras sitio, el parking público más cercano está a 4 minutos andando, en la Avenida del Mar. Evita vados, accesos a garajes y zonas reservadas.",
   },
   checkin: {
-    time: "15:00",
+    time: "16:00",
     instructions:
-      "La entrada está disponible desde las 15:00. Usa el enlace privado o el código de llegada enviado antes del check-in.",
+      "La entrada está disponible desde las 16:00. Usa el enlace privado o las instrucciones de WhatsApp enviadas antes del check-in.",
   },
   checkout: {
     time: "11:00",
@@ -38,7 +38,7 @@ export const demoProperty: PropertyKnowledge = {
   },
   access: {
     instructions:
-      "El acceso se realiza con código y caja de llaves junto a la puerta del apartamento.",
+      "El acceso se realiza con caja de llaves junto al portal principal. El código de ejemplo de la demo es 4421.",
     codeHelp: [
       "Introduce el código despacio.",
       "Comprueba que estás usando el código de entrada, no la contraseña WiFi.",
@@ -47,7 +47,7 @@ export const demoProperty: PropertyKnowledge = {
   },
   keys: {
     instructions:
-      "La caja de llaves está junto a la puerta del apartamento. Abre la tapa, introduce el código y baja la pestaña frontal.",
+      "La caja de llaves está junto al portal principal. Abre la tapa, introduce el código y baja la pestaña frontal.",
   },
   rules: [
     "No fiestas.",
@@ -66,26 +66,38 @@ export const demoProperty: PropertyKnowledge = {
     },
     aguaCaliente: {
       system: "Termo eléctrico",
-      location: "armario de la cocina",
+      location: "armario del lavadero",
       recoveryTime: "20 y 30 minutos",
     },
     basura: {
       location:
-        "Contenedores al salir de la urbanización, junto a la puerta principal.",
+        "contenedores de la esquina de Avenida del Mar con Calle 12.",
+    },
+    electrodomesticos: {
+      instructions:
+        "Lavadora en el lavadero, lavavajillas bajo la encimera y cafetera de cápsulas en la cocina.",
     },
   },
   localRecommendations: {
     farmacia: {
-      name: "Farmacia Playa Mojácar",
-      distance: "6 minutos andando",
+      name: "Farmacia Mar",
+      distance: "3 minutos andando",
     },
     supermercado: {
-      name: "Mercadona",
-      distance: "8 minutos en coche",
+      name: "Carrefour Express",
+      distance: "2 minutos andando",
     },
     restaurante: {
-      name: "Restaurante Neptuno",
-      location: "Frente al paseo marítimo",
+      name: "La Brisa",
+      location: "a 5 minutos andando, cocina mediterránea",
+    },
+    playa: {
+      name: "Playa de Castelldefels",
+      distance: "3 minutos andando",
+    },
+    transporte: {
+      instructions:
+        "La estación de cercanías R2 está a 10 minutos andando y el autobús L97 pasa cerca del apartamento.",
     },
   },
   emergencyRules: [

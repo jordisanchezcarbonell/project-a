@@ -3,7 +3,7 @@ import type { ChatMessage, DemoSnapshot } from "./types";
 export const initialAssistantMessage: ChatMessage = {
   id: "assistant-welcome",
   sender: "assistant",
-  text: "Hola, soy el asistente virtual de Apartamento Brisa Mediterránea. Puedo ayudarte con WiFi, parking, check-out, agua caliente, piscina, acceso y recomendaciones cercanas.",
+  text: "Hola, soy la guía privada de Apartamento Mar Azul. Puedo ayudarte con WiFi, parking, check-in, check-out, agua caliente, normas, acceso y recomendaciones cercanas.",
   createdAt: new Date(2026, 0, 1, 15, 0, 0).toISOString(),
 };
 

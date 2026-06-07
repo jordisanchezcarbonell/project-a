@@ -1,4 +1,10 @@
-import { AlertTriangle, ClipboardCopy, RotateCcw } from "lucide-react";
+import {
+  AlertTriangle,
+  ClipboardCopy,
+  Link2,
+  MessageSquareText,
+  RotateCcw,
+} from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { DemoSnapshot, Intent, Priority } from "@/lib/types";
@@ -30,9 +36,21 @@ export function OwnerPanel({
         <p className="font-mono text-[11px] font-semibold uppercase text-terracotta">
           Panel propietario
         </p>
-        <h2 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink">
+        <h2 className="mt-2 font-semibold text-3xl font-semibold leading-tight text-ink">
           {propertyName}
         </h2>
+        <div className="mt-4 grid gap-2 text-sm">
+          <StatusPill label="Estado de la guía" value="Activo" />
+          <StatusPill label="Canal conectado" value="WhatsApp + enlace privado" />
+          <StatusPill label="Base de conocimiento" value="78% completa" />
+        </div>
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <MiniKpi label="Respondidas semana" value="48" />
+        <MiniKpi label="Incidencias abiertas" value={snapshot.alerts.length} />
+        <MiniKpi label="No resueltas" value={snapshot.unresolvedQuestions.length} />
+        <MiniKpi label="Tiempo ahorrado" value="4h 30min" />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -79,6 +97,13 @@ export function OwnerPanel({
               {alert.priority} · {formatDateTime(alert.createdAt)}
             </p>
             <p className="mt-2 text-xs leading-5 text-ink">{alert.actionSuggested}</p>
+            <button
+              className="mt-3 inline-flex items-center gap-2 border border-terracotta bg-terracotta px-3 py-2 font-mono text-[10px] font-semibold uppercase text-paper transition hover:bg-clay hover:text-ink"
+              type="button"
+            >
+              <AlertTriangle aria-hidden="true" size={13} />
+              Avisar al propietario
+            </button>
           </article>
         ))}
       </PanelList>
@@ -96,6 +121,15 @@ export function OwnerPanel({
             <p className="mt-3 font-mono text-[10px] font-semibold uppercase text-muted">
               {question.status} · {formatDateTime(question.createdAt)}
             </p>
+            <div className="mt-3 grid gap-2">
+              <button
+                className="inline-flex items-center gap-2 border border-line bg-bone px-3 py-2 font-mono text-[10px] font-semibold uppercase text-ink transition hover:bg-clay"
+                type="button"
+              >
+                <MessageSquareText aria-hidden="true" size={13} />
+                Añadir respuesta
+              </button>
+            </div>
           </article>
         ))}
       </PanelList>
@@ -119,9 +153,16 @@ export function OwnerPanel({
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
         <Link
           className="inline-flex items-center justify-center border border-line bg-bone px-4 py-3 text-sm font-bold text-ink transition hover:bg-clay"
+          href="/propietario#configuracion"
+        >
+          Editar información
+        </Link>
+        <Link
+          className="inline-flex items-center justify-center gap-2 border border-line bg-bone px-4 py-3 text-sm font-bold text-ink transition hover:bg-clay"
           href="/propietario"
         >
-          Abrir panel completo
+          <Link2 aria-hidden="true" size={17} />
+          Compartir enlace
         </Link>
         <button
           className="inline-flex items-center justify-center gap-2 border border-line bg-bone px-4 py-3 text-sm font-bold text-ink transition hover:bg-clay"
@@ -141,6 +182,28 @@ export function OwnerPanel({
         </button>
       </div>
     </aside>
+  );
+}
+
+function StatusPill({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3 border border-line bg-bone px-3 py-2">
+      <span className="font-mono text-[10px] font-semibold uppercase text-muted">
+        {label}
+      </span>
+      <span className="text-right text-xs font-bold text-ink">{value}</span>
+    </div>
+  );
+}
+
+function MiniKpi({ label, value }: { label: string; value: number | string }) {
+  return (
+    <div className="border border-line bg-bone p-3">
+      <p className="font-mono text-[10px] font-semibold uppercase text-muted">
+        {label}
+      </p>
+      <p className="mt-1 font-semibold text-2xl font-semibold text-ink">{value}</p>
+    </div>
   );
 }
 

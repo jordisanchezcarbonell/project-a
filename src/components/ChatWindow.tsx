@@ -35,11 +35,11 @@ export function ChatWindow({
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-3xl font-semibold leading-tight text-ink">
+            <h2 className="font-semibold text-3xl font-semibold leading-tight text-ink">
               {apartmentName}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Asistente virtual privado · Respuestas en español
+              Guía privada · WhatsApp + enlace privado · Respuestas en español
             </p>
           </div>
           <span className="border border-terracotta px-3 py-2 font-mono text-[11px] font-semibold uppercase text-terracotta">
@@ -122,7 +122,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
             isAssistant ? "text-muted" : "text-paper"
           }`}
         >
-          <span>{isAssistant ? "StayGuide IA" : "Huésped"}</span>
+          <span>{isAssistant ? "Mar Azul" : "Huésped"}</span>
           <time dateTime={message.createdAt}>{formatDateTime(message.createdAt)}</time>
         </div>
         <p className="whitespace-pre-line text-sm leading-6">{message.text}</p>
@@ -175,7 +175,7 @@ function TypingBubble() {
     <article className="flex items-start">
       <div className="border border-line bg-paper p-4">
         <p className="font-mono text-[10px] font-semibold uppercase text-muted">
-          StayGuide IA está escribiendo
+          Mar Azul está escribiendo
         </p>
         <div className="mt-3 flex gap-1" aria-hidden="true">
           <span className="h-2 w-2 animate-pulse bg-terracotta" />

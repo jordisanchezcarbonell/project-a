@@ -39,7 +39,7 @@ export function buildAssistantResponse(
       return {
         priority,
         actionSuggested: "Sin acción. Mensaje social de bienvenida.",
-        text: `Hola, soy el asistente virtual de ${property.name}. Puedo ayudarte con llegada, WiFi, aparcamiento, agua caliente, piscina, servicios cercanos o avisar al propietario si hace falta.`,
+        text: `Hola, soy la guía privada de ${property.name}. Puedo ayudarte con llegada, WiFi, aparcamiento, agua caliente, servicios cercanos o avisar al propietario si hace falta.`,
       };
     case "agradecimiento":
       return {
@@ -50,22 +50,22 @@ export function buildAssistantResponse(
     case "wifi":
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre WiFi.",
+        actionSuggested: "Sin acción. Respuesta directa sobre WiFi.",
         text: `La red WiFi es ${property.wifi.network} y la contraseña es ${property.wifi.password}. Si no aparece, acércate al salón y vuelve a buscar la red.`,
       };
     case "parking":
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre parking.",
+        actionSuggested: "Sin acción. Respuesta directa sobre parking.",
         text: `Sobre el aparcamiento: ${property.parking.instructions}`,
         resources: [
           mapResource(
             "Ver zonas de aparcamiento",
-            "Mojácar Playa aparcamiento gratuito"
+            "Avenida del Mar Castelldefels aparcamiento público"
           ),
           mapResource(
             "Abrir ubicación aproximada",
-            "Apartamento Brisa Mediterránea Mojácar Playa"
+            "Apartamento Mar Azul Castelldefels"
           ),
         ],
       };
@@ -103,7 +103,7 @@ export function buildAssistantResponse(
 
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre piscina.",
+        actionSuggested: "Sin acción. Respuesta directa sobre piscina.",
         text: `La piscina está abierta de ${pool.schedule}. ${pool.instructions}`,
         resources: [
           {
@@ -120,12 +120,12 @@ export function buildAssistantResponse(
 
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre basura.",
+        actionSuggested: "Sin acción. Respuesta directa sobre basura.",
         text: `Puedes tirar la basura en ${trash.location} Antes del check-out, deja el apartamento sin bolsas dentro.`,
         resources: [
           mapResource(
             "Ver punto de contenedores",
-            "contenedores Mojácar Playa urbanización"
+            "contenedores Avenida del Mar Castelldefels"
           ),
         ],
       };
@@ -133,13 +133,13 @@ export function buildAssistantResponse(
     case "checkin":
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre check-in.",
+        actionSuggested: "Sin acción. Respuesta directa sobre check-in.",
         text: `El check-in es desde las ${property.checkin.time}. ${property.checkin.instructions}`,
       };
     case "checkout":
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre check-out.",
+        actionSuggested: "Sin acción. Respuesta directa sobre check-out.",
         text: `El check-out es hasta las ${property.checkout.time}. ${property.checkout.instructions}`,
       };
     case "farmacia": {
@@ -150,14 +150,14 @@ export function buildAssistantResponse(
 
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre farmacia.",
+        actionSuggested: "Sin acción. Respuesta directa sobre farmacia.",
         text: `La farmacia cercana es ${pharmacy.name}, a ${pharmacy.distance}. Si necesitas una farmacia de guardia, lo mejor es confirmarlo antes de ir.`,
         resources: [
           mapResource(
             "Abrir farmacia en Maps",
-            "Farmacia Mojácar Paseo del Mediterráneo 343"
+            "Farmacia Mar Castelldefels Avenida del Mar"
           ),
-          phoneResource("Llamar farmacia", "+34950475282"),
+          phoneResource("Llamar farmacia", "+34936600000"),
         ],
       };
     }
@@ -169,12 +169,12 @@ export function buildAssistantResponse(
 
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre supermercado.",
+        actionSuggested: "Sin acción. Respuesta directa sobre supermercado.",
         text: `El supermercado recomendado es ${market.name}, a ${market.distance}.`,
         resources: [
           mapResource(
             "Abrir supermercado en Maps",
-            "Mercadona Mojácar Avenida de la Luz"
+            "Carrefour Express Castelldefels Avenida del Mar"
           ),
         ],
       };
@@ -187,17 +187,17 @@ export function buildAssistantResponse(
 
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre restaurantes.",
+        actionSuggested: "Sin acción. Respuesta directa sobre restaurantes.",
         text: `Para comer cerca, recomendamos ${restaurant.name}, ${restaurant.location}. Suele encajar bien para una cena tranquila cerca del mar.`,
         resources: [
-          mapResource("Abrir restaurante en Maps", "Restaurante Neptuno Mojácar"),
+          mapResource("Abrir restaurante en Maps", "La Brisa Castelldefels"),
         ],
       };
     }
     case "normas":
       return {
         priority,
-        actionSuggested: "Sin acción. Respuesta automática sobre normas.",
+        actionSuggested: "Sin acción. Respuesta directa sobre normas.",
         text: `Normas principales: ${property.rules.join(" ")} Gracias por cuidar el apartamento y respetar el descanso de la comunidad.`,
       };
     case "acceso":
@@ -209,7 +209,7 @@ export function buildAssistantResponse(
         resources: [
           mapResource(
             "Abrir ubicación del alojamiento",
-            "Apartamento Brisa Mediterránea Mojácar Playa"
+            "Apartamento Mar Azul Castelldefels"
           ),
           {
             label: "Foto caja de llaves",
@@ -255,14 +255,14 @@ export function buildAssistantResponse(
           type: "Solicitud de contacto humano",
           priority: "Alta",
           actionSuggested:
-            "Revisar la conversación y contactar con el huésped. No responder automáticamente a pagos, reclamaciones o devoluciones.",
+            "Revisar la conversación y contactar con el huésped. No responder sin revisión a pagos, reclamaciones o devoluciones.",
         },
-        text: "Registro tu solicitud para que el propietario revise el caso. Para temas de pagos, reclamaciones o devoluciones prefiero no darte una respuesta automática y evitar indicaciones incorrectas. Si es urgente o hay peligro, llama primero al 112.",
+        text: "Registro tu solicitud para que el propietario revise el caso. Para temas de pagos, reclamaciones o devoluciones prefiero esperar revisión humana y evitar indicaciones incorrectas. Si es urgente o hay peligro, llama primero al 112.",
       };
     case "desconocido":
       return {
         priority,
-        actionSuggested: "Añadir esta respuesta a la base de conocimiento.",
+        actionSuggested: "Añadir esta respuesta a la ficha del alojamiento.",
         createUnresolved: true,
         text: "No tengo información confirmada sobre eso en este alojamiento. Para evitar darte una indicación incorrecta, voy a registrar la pregunta para que el propietario pueda revisarla.",
       };

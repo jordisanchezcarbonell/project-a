@@ -24,11 +24,11 @@ export const themeChangeEventName = "stayguide-theme-change";
 
 export const clientThemes: ClientTheme[] = [
   {
-    id: "brisa-mediterranea",
+    id: "mar-azul",
     clientName: "StayGuide IA",
-    productLabel: "Brisa Mediterránea",
-    propertyLabel: "Apartamento Brisa Mediterránea",
-    accentName: "Terracota Mojácar",
+    productLabel: "Mar Azul",
+    propertyLabel: "Apartamento Mar Azul",
+    accentName: "Coral mediterráneo",
     colors: {
       bone: "245 238 223",
       paper: "251 247 237",
